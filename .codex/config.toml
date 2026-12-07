@@ -148,4 +148,8 @@ requires_openai_auth = true
 
 [mcp_servers.caveman]
 command = "/home/wacavitg/.caveman/bin/caveman-mcp"
+
+[mcp_servers.GitKraken]
+command = "/home/wacavitg/.local/share/GitKrakenCLI/versions/gk_3_1_81-alpha_2/gk_3_1_81-alpha_2"
+args = ["mcp", "--host=codex", "--session=kepler"]
 # <<< caveman:native-tables

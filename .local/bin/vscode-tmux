@@ -16,7 +16,12 @@ tmux set-environment -g WSL_INTEROP "${WSL_INTEROP:-}"
 n=1
 while tmux has-session -t "=$name-$n" 2>/dev/null; do n=$((n + 1)); done
 
+# Terminal 2+ gets its own window; terminal 1 reuses the current one
+# (so reopening VS Code lands back on existing work).
+extra=()
+if (( n > 1 )); then extra=(\; new-window -c "$PWD"); fi
+
 # destroy-unattached: closing the VS Code terminal removes its client
 # session; the windows live on in the base session.
 exec tmux new-session -s "$name-$n" -t "$name" \; \
-  set-option destroy-unattached on
+  set-option destroy-unattached on "${extra[@]}"

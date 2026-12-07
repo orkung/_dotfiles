@@ -211,6 +211,7 @@ alias ......="cd ../../../../.."
 # from vejetaryenvampir https://notabug.org/vejetaryenvampir/dots/src/master/.config/shortcuts/aliases
 tur() { curl -s "https://tureng.com/en/turkish-english/$(echo "$@" | tr [A-Z] [a-z])" | elinks -dump | sed '1,60d;/Pronunciation in context/q' | less; }
 tdk() { curl -s "http://www.tdk.gov.tr/index.php?option=com_gts&view=gts&kelime=$*" | elinks -dump | sed '1,65d;/kez söz arandı./q' | less; }
+alias cla='claude agents --cwd "$PWD"'
 alias toast='powershell.exe -command New-BurntToastNotification'
 alias tp='trans -p'
 #eval "$(register-python-argcomplete pipx)"
@@ -236,7 +237,7 @@ export FZF_BASE="${FZF_BASE:-/usr/bin/fzf}"
 #eval $(crc oc-env)
 alias bat='upower -i /org/freedesktop/UPower/devices/battery_BAT0 |grep -E "state|to\ full|percentage"'
 alias gp="git push"
-alias gc="git commit"
+alias gc="git commit -m"
 # ga() {
 #     if [[ $# -eq 0 ]]; then
 #         echo "Usage: ga <file> [file...]"
@@ -1346,6 +1347,8 @@ alias router='ssh orkun@10.10.99.254 -p 6353'
 alias mail='ssh -p6353 ahmet@10.10.99.40'
 alias test-db='ssh -p 6353 ahmet@192.168.201.18'
 alias pam='ssh ahmet@10.10.99.45'
+alias siemconsole='ssh root@10.12.107.10'
+alias infra-egress-01='ssh deployer@10.10.99.46'
 
 
 
@@ -1363,3 +1366,5 @@ find "$target" -type d -iname '.remember' -prune -o \
 
 export RIPGREP_CONFIG_PATH=~/.ripgreprc
 eval "$(psychic zsh)"
+# use GitKraken CLI (/usr/bin/gk) instead of oh-my-zsh git plugin gitk alias
+unalias gk 2>/dev/null
