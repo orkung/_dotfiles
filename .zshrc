@@ -824,7 +824,20 @@ __apply_interactive_keybindings() {
   # Restore CTRL-R keybinding for fzf history search
   bindkey -M viins '^R' fzf-history-widget
   bindkey -M vicmd '^R' fzf-history-widget
+
+  # Ctrl+V pastes the Windows clipboard, so Win+V works (it sends Ctrl+V)
+  bindkey -M viins '^V' _paste_windows_clipboard
+  bindkey -M vicmd '^V' _paste_windows_clipboard
 }
+
+# Insert the Windows clipboard at the cursor; never runs the command,
+# even if the text ends with a newline.
+_paste_windows_clipboard() {
+  LBUFFER+=$(powershell.exe -NoProfile -Command \
+    '[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-Clipboard -Raw' \
+    2>/dev/null | tr -d '\r')
+}
+zle -N _paste_windows_clipboard
 
 if [[ -o interactive ]]; then
   __apply_interactive_keybindings
@@ -1339,14 +1352,14 @@ alias pp-lb='ssh orkun@90.158.137.60 -p 6353'
 alias pp-lbl='ssh orkun@192.168.202.10 -p 6353'
 alias test-mkk='ssh orkun@192.168.201.20 -p 6353'
 alias keycloak='ssh orkun@172.16.10.3 -p 6353'
-alias vpn='ssh ahmet@172.16.10.2 -p 6353'
+alias vpn='ssh deployer@172.16.10.2 -p 6353'
 alias test-runner='ssh orkun@192.168.201.12 -p 6353'
 alias test-tradingview='ssh orkun@192.168.201.19 -p 6353'
 #alias prod-lb='ssh orkun@10.10.99.11 -p 6353'
 alias router='ssh orkun@10.10.99.254 -p 6353'
-alias mail='ssh -p6353 ahmet@10.10.99.40'
-alias test-db='ssh -p 6353 ahmet@192.168.201.18'
-alias pam='ssh ahmet@10.10.99.45'
+alias mail='ssh -p6353 deployer@10.10.99.40'
+alias test-db='ssh -p 6353 deployer@192.168.201.18'
+alias bastion='ssh deployer@10.10.99.45'
 alias siemconsole='ssh root@10.12.107.10'
 alias infra-egress-01='ssh deployer@10.10.99.46'
 
