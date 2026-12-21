@@ -1381,3 +1381,4 @@ export RIPGREP_CONFIG_PATH=~/.ripgreprc
 eval "$(psychic zsh)"
 # use GitKraken CLI (/usr/bin/gk) instead of oh-my-zsh git plugin gitk alias
 unalias gk 2>/dev/null
+export DONT_PROMPT_WSL_INSTALL=1
