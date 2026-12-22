@@ -1,0 +1,28 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "enableTerminalSandbox": true,
+  "permissions": {
+    "allow": [
+      "command(ls)",
+      "command(grep)",
+      "command(find roles/local_user -maxdepth 3 -type f)",
+      "command(git log)",
+      "command(find .venv -name \"sudoers.py\" 2\u003e/dev/null)",
+      "command(mkdir)",
+      "command(git status)",
+      "command(echo)",
+      "command(git check-ignore)",
+      "command(git worktree)",
+      "command(git branch)",
+      "command(find . -maxdepth 3 -not -path '*/.git*')",
+      "command(.venv/bin/ansible-inventory)",
+      "command(agy)",
+      "command(.venv/bin/python3 -c \"import passlib; print('passlib OK')\" 2\u003e\u00261)",
+      "command(.venv/bin/yamllint)"
+    ]
+  },
+  "toolPermission": "always-proceed",
+  "trustedWorkspaces": [
+    "/home/wacavitg/projects/onsmaster/devops/ansible"
+  ]
+}
