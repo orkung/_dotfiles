@@ -1,0 +1,30 @@
+{
+  "agents": {
+    "cursor": {
+      "processMatch": "^perplexity$",
+      "executable": "perplexity",
+      "versionCommand": "perplexity --version",
+      "promptCommand": "{bin} computer --prompt '{prompt}'",
+      "invokeMode": {
+        "args": ["perplexity", "computer", "exec"],
+        "resumeArgs": ["perplexity", "computer", "exec", "--resume", "{id}"],
+        "output": { "kind": "stdout" }
+      },
+      "terminalRules": [
+        {
+          "matchAny": [
+            "Esc twice stops"
+          ],
+          "status": "working"
+        },
+        {
+          "matchAny": [
+            "waiting for you"
+          ],
+          "status": "waiting",
+          "attentionType": "question"
+        }
+      ]
+    }
+  }
+}
