@@ -1,4 +1,7 @@
 {
+  "bots.reopen_decisions": [
+    "alt+r"
+  ],
   "cli.clear_screen": [
     "ctrl+l"
   ],
@@ -41,8 +44,11 @@
   "edit.yank": [
     "ctrl+y"
   ],
-  "item.delete": [
+  "item.archive": [
     "f4"
+  ],
+  "item.delete": [
+    "shift+f4"
   ],
   "item.rename": [
     "f2"

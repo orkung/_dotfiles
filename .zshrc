@@ -661,8 +661,12 @@ if [ -d "/mnt/wslg/runtime-dir" ]; then
 fi
 
 # Add to ~/.zshrc
-autoload bashcompinit && bashcompinit
+autoload -U +X bashcompinit && bashcompinit
 complete -C '/usr/local/bin/aws_completer' aws
+complete -o nospace -C /usr/bin/terraform terraform
+fpath=($fpath ~/.zsh/completion)
+# zsh (~/.zshrc, after compinit)
+eval "$(ccmux completion zsh)"
 
 # Add to ~/.zshrc
 alias awsp='export AWS_PROFILE=$(aws configure list-profiles | fzf)'
@@ -843,9 +847,6 @@ if [[ -o interactive ]]; then
   __apply_interactive_keybindings
 fi
 
-autoload -U +X bashcompinit && bashcompinit
-complete -o nospace -C /usr/bin/terraform terraform
-fpath=($fpath ~/.zsh/completion)
 
 # Apply unified diff patches from stdin (or from a patch-string argument).
 apply_patch() {
@@ -1213,8 +1214,6 @@ kclp() { kubectl config get-contexts | grep -- "$1"; }
 #!/bin/bash
 
 
-# Added by Antigravity CLI installer
-export PATH="/home/wacavitg/.local/bin:$PATH"
 
 alias pbcopy='wclip'
 
@@ -1280,6 +1279,9 @@ ta() {
 
 # >>> Codex installer >>>
 export PATH="/home/wacavitg/.local/bin:$PATH"
+# Added by Antigravity CLI installer
+
+
 # <<< Codex installer <<<
 
 export PAGER=ov
@@ -1382,3 +1384,6 @@ eval "$(psychic zsh)"
 # use GitKraken CLI (/usr/bin/gk) instead of oh-my-zsh git plugin gitk alias
 unalias gk 2>/dev/null
 export DONT_PROMPT_WSL_INSTALL=1
+
+# Added by the Hunk installer (https://hunk.dev)
+export PATH='/home/wacavitg/.hunk/bin':"$PATH"

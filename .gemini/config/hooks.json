@@ -1,0 +1,16 @@
+{
+  "ccmux": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "/home/wacavitg/.gemini/config/hooks/ccmux-preinvocation.sh"
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "/home/wacavitg/.gemini/config/hooks/ccmux-stop.sh"
+      }
+    ]
+  }
+}

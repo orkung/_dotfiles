@@ -24,5 +24,6 @@
   "toolPermission": "always-proceed",
   "trustedWorkspaces": [
     "/home/wacavitg/projects/onsmaster/devops/ansible"
-  ]
+  ],
+  "sharedServer": "auto-start"
 }

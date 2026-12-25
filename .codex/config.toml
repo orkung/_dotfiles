@@ -9,7 +9,7 @@ approvals_reviewer = "user"
 approval_policy = "never"
 
 [features]
-hooks = false
+hooks = true
 memories = true
 
 [projects."/"]
